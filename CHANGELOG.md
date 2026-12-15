@@ -1,0 +1,25 @@
+# Changelog
+
+## 0.3.0 — 2026-12-14
+- Moved to its own repo; code split into modules (`common`, `variants`, `formats`). Installed through a symlink.
+
+## 0.2.1 — 2026-12-14
+- A format's length follows its edit when the format is on screen (and on Render).
+
+## 0.2.0 — 2026-12-14
+- Variants panel: New from master (auto numbering), open, render 16:9, delete (with its formats, confirm).
+
+## 0.1.4 — 2026-12-14
+- Render window shows the frames (opened with the format scene active).
+
+## 0.1.3 — 2026-12-14
+- Clean output names (`name_1x1.mp4`, no frame numbers).
+
+## 0.1.2 — 2026-12-14
+- Render runs as a normal render job with the render window, Blender stays usable.
+
+## 0.1.1 — 2026-12-14
+- Formats work on the edit shown in the timeline (workspace sequencer scene).
+
+## 0.1.0 — 2026-12-14
+- First version: Formats 1:1, 4:3, 3:4, 4:5, 9:16 with black bars.

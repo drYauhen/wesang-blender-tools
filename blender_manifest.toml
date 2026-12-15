@@ -1,0 +1,15 @@
+schema_version = "1.0.0"
+
+id = "wesang_tools"
+version = "0.3.0"
+name = "WeSang Tools"
+tagline = "Eugene's editing helpers: edit variants and aspect formats"
+maintainer = "Eugene"
+type = "add-on"
+
+blender_version_min = "4.2.0"
+
+license = ["SPDX:GPL-3.0-or-later"]
+
+[permissions]
+files = "Write rendered videos next to the project's output"
