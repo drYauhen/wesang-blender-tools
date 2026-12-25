@@ -8,6 +8,8 @@ its path, Google Drive ID, size and content hash. When a file is not at its path
   4. button "Search Whole Disk": the same by content in the home folder and on other disks; works without Drive
 Steps 1-3 run by themselves when a project opens. A project saved before this tool existed has nothing
 remembered: "Find Missing Files" then goes by file name, and only when exactly one file has that name.
+The list of files also goes to ~/Library/Application Support/WeSang/Links, where PinShell reads it to warn before a file
+in use is renamed, moved or deleted.
 Nothing is written into the media files, and the .blend changes only when Eugene saves it.
 """
 
@@ -108,6 +110,29 @@ def same_content(path, rec):
     return False
 
 
+def shared_folder():
+    return os.environ.get("WESANG_LINKS") or os.path.expanduser("~/Library/Application Support/WeSang/Links")
+
+
+def tell(app, project, name, records):
+    """Tell PinShell which files this project uses: one small list per project, replaced on every save."""
+    if not os.environ.get("WESANG_LINKS") and os.path.realpath(project).startswith(("/private/tmp/", "/private/var/")):
+        return                                     # tests and throwaway copies
+    files = [{k: r.get(k) for k in ("drive", "size", "hash")} | {"path": r["abs"]} for r in records]
+    new = json.dumps({"app": app, "project": project, "name": name, "files": sorted(files, key=lambda f: f["path"])}, ensure_ascii=False, indent=1)
+    to = os.path.join(shared_folder(), hashlib.sha256(project.encode()).hexdigest()[:20] + ".json")
+    try:
+        with open(to, encoding="utf-8") as f:
+            if f.read() == new:
+                return
+    except OSError:
+        pass
+    os.makedirs(shared_folder(), exist_ok=True)
+    with open(to + ".new", "w", encoding="utf-8") as f:
+        f.write(new)
+    os.replace(to + ".new", to)
+
+
 # ---------- the files a project uses ----------
 
 def absolute(raw, library=None):
@@ -192,6 +217,19 @@ def remember():
             del new[raw]
     if new or old:
         write_store(new)
+
+
+def report():
+    """The list for PinShell. Files not remembered yet (the project was never saved with this tool) are looked at now."""
+    if not bpy.data.filepath:
+        return
+    store, out = load_store(), {}
+    for raw in all_paths():
+        path, rec = absolute(raw), remembered(store, raw)
+        rec = identity(path, rec) if os.path.isfile(path) else rec
+        if rec:
+            out[path] = rec
+    tell("Blender", bpy.data.filepath, os.path.splitext(os.path.basename(bpy.data.filepath))[0], out.values())
 
 
 def look():
@@ -375,6 +413,14 @@ def _on_load(*_):
         print("WeSang Links: search failed:", e)
 
 
+@bpy.app.handlers.persistent
+def _tell_pinshell(*_):
+    try:
+        report()
+    except Exception as e:
+        print("WeSang Links: could not write the list for PinShell:", e)
+
+
 class WESANG_OT_links_find(bpy.types.Operator):
     bl_idname = "wesang.links_find"
     bl_label = "Find Missing Files"
@@ -421,7 +467,8 @@ class WESANG_PT_links(bpy.types.Panel):
 
 
 CLASSES = (WESANG_OT_links_find, WESANG_PT_links)
-HANDLERS = ((bpy.app.handlers.save_pre, _on_save), (bpy.app.handlers.load_post, _on_load))
+HANDLERS = ((bpy.app.handlers.save_pre, _on_save), (bpy.app.handlers.load_post, _on_load),
+            (bpy.app.handlers.save_post, _tell_pinshell), (bpy.app.handlers.load_post, _tell_pinshell))
 
 
 def register():

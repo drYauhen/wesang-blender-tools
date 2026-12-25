@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.0 — 2026-12-25
+- Links: tells PinShell which files a project uses (one small list per project, replaced on open and save), so PinShell can warn before one is renamed, moved or deleted.
+
 ## 0.4.0 — 2026-12-25
 - Links: media renamed or moved outside Blender is found again when the project opens (Google Drive ID, then size + content hash). Buttons: Find Missing Files, Search Whole Disk. A PNG is compared by its picture data, so service text inside it may change.
 
