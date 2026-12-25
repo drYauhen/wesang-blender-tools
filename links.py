@@ -227,8 +227,7 @@ def report():
     for raw in all_paths():
         path, rec = absolute(raw), remembered(store, raw)
         rec = identity(path, rec) if os.path.isfile(path) else rec
-        if rec:
-            out[path] = rec
+        out[path] = rec or {"abs": path}           # never seen by this tool and missing: at least where it was
     tell("Blender", bpy.data.filepath, os.path.splitext(os.path.basename(bpy.data.filepath))[0], out.values())
 
 
