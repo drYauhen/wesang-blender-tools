@@ -1,9 +1,9 @@
 schema_version = "1.0.0"
 
 id = "wesang_tools"
-version = "0.3.0"
+version = "0.4.0"
 name = "WeSang Tools"
-tagline = "Eugene's editing helpers: edit variants and aspect formats"
+tagline = "Eugene's editing helpers: variants, aspect formats, lost files"
 maintainer = "Eugene"
 type = "add-on"
 

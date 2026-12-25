@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.0 — 2026-12-25
+- Links: media renamed or moved outside Blender is found again when the project opens (Google Drive ID, then size + content hash). Buttons: Find Missing Files, Search Whole Disk. A PNG is compared by its picture data, so service text inside it may change.
+
 ## 0.3.0 — 2026-12-14
 - Moved to its own repo; code split into modules (`common`, `variants`, `formats`). Installed through a symlink.
 

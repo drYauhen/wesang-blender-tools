@@ -8,6 +8,7 @@ In Blender: Sequencer ▸ `N` ▸ tab **WeSang**.
 |---|---|---|
 | `variants.py` | Variants | Quick full copies of the master edit (test cuts for Suno): New / open / render / delete |
 | `formats.py` | Formats | The edit in 1:1, 4:3, 3:4, 4:5, 9:16 with black bars; one-click render with the render window |
+| `links.py` | Links | Remembers each media file (Drive ID, size, content hash) on save; finds renamed or moved files when the project opens |
 | `common.py` | — | Shared helpers: scene lookup, output names, render with window, clean file names |
 
 User docs: Obsidian vault `WeVault/Tools/Blender/WeSang Tools Addon.md`.
