@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.0 — 2026-12-26
+- Links: an MP4, MOV or M4A is also known by its picture and sound alone, as a PNG was before, so a note written into the file may change.
+
 ## 0.5.0 — 2026-12-25
 - Links: tells PinShell which files a project uses (one small list per project, replaced on open and save), so PinShell can warn before one is renamed, moved or deleted.
 
